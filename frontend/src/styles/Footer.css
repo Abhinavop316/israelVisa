@@ -1,0 +1,242 @@
+.my-footer {
+  width: 100%;
+  background: #334e68;
+  color: #cbd5e1;
+  padding: 3rem 0 2rem;
+  font-family: 'Open Sans', -apple-system, sans-serif;
+  position: relative;
+}
+
+.my-footer__inner {
+  width: min(1720px, calc(100% - 3.5rem));
+  margin: 0 auto;
+}
+
+/* Top Row */
+.my-footer__top-row {
+  display: grid;
+  grid-template-columns: 180px 180px 1fr;
+  gap: 3.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  align-items: flex-start;
+}
+
+.my-footer__brand-col {
+  display: flex;
+  align-items: flex-start;
+}
+
+.my-footer__logo {
+  height: 34px;
+  width: auto;
+  max-width: 145px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+}
+
+/* Script Titles */
+.my-footer__script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.1rem;
+  color: #ffffff;
+  font-weight: 400;
+  margin: 0 0 1rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+/* Link Lists */
+.my-footer__link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.my-footer__link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.my-footer__link-btn:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.my-footer__link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.8125rem;
+  transition: color 0.15s ease;
+  display: inline-block;
+  line-height: 1.5;
+}
+
+.my-footer__link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Reference Links 3-Subcolumn Grid */
+.my-footer__ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.my-footer__ref-subcol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Bottom Bar */
+.my-footer__bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.my-footer__copyright {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.my-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.my-footer__social-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.my-footer__social-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.my-footer__social-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Floating Scroll to Top Button (above live chat agent) */
+.my-footer__scroll-top {
+  position: fixed;
+  bottom: 86px;
+  right: 27px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #243548;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 998;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.my-footer__scroll-top:hover {
+  background: #1a2634;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.my-footer__arrow-top {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .my-footer__top-row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .my-footer__ref-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-footer {
+    padding: 2.25rem 0 1.5rem;
+  }
+  .my-footer__inner {
+    width: calc(100% - 2rem);
+  }
+  .my-footer__top-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .my-footer__ref-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .my-footer__social-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+  .my-footer__bottom-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    align-items: center;
+  }
+  .my-footer__scroll-top {
+    position: static;
+    margin: 0.5rem auto 0;
+  }
+}
+
+/* Israel portal footer styling */
+.my-footer { background: #103f69; color: #e1eaf1; padding: 2.5rem 0 1.5rem; }
+.my-footer__inner { width: min(1180px, calc(100% - 3rem)); }
+.my-footer__script-title { color: #fff; }
+.my-footer__link,.my-footer__link-btn { color: #e1eaf1; }
+.my-footer__link:hover,.my-footer__link-btn:hover { color: #fff; }
+.my-footer__bottom-row { border-top-color: rgba(255,255,255,.2); }
+.my-footer__logo { display: none; }
+.my-footer__brand-col::before { content: "ISRAEL VISA\A APPLICATION CENTRE"; white-space: pre; color: white; font-weight: 800; font-size: 1.05rem; line-height: 1.45; letter-spacing: .04em; }
+.ivp-footer{background:#363b40;color:#d7dce0;padding:50px 0 30px;font:14px/1.4 Arial,sans-serif}.ivp-footer__inner{width:min(1050px,calc(100% - 54px));margin:0 auto}.ivp-footer__links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding-bottom:28px;border-bottom:1px solid #555b60}.ivp-footer h2{color:#fff;font:20px/1.4 Roboto,Arial,sans-serif;margin:0 0 12px}.ivp-footer a,.ivp-footer button{display:block;color:#fff;font:14px/1.7 Arial,sans-serif;text-decoration:none;border:0;background:none;padding:0;cursor:pointer}.ivp-footer a:hover,.ivp-footer button:hover{text-decoration:underline}.ivp-footer__bottom{display:flex;justify-content:space-between;padding-top:19px;font-size:13px}.ivp-footer__bottom a{display:inline}
+@media(max-width:600px){.ivp-footer__links{grid-template-columns:1fr;gap:20px}}
+.ivp-footer{padding:0 0 24px}
+.ivp-footer__inner{width:min(960px,calc(100% - 54px))}
+.ivp-footer__links{display:none}
+.ivp-footer__bottom{position:relative;align-items:flex-start;padding-top:14px;border-top:1px solid #555b60;font-size:12px}
+.ivp-footer__bottom nav{display:grid;grid-template-columns:auto auto;column-gap:24px;row-gap:2px;margin-right:75px}
+.ivp-footer__bottom nav a{font:12px/1.45 Arial,sans-serif}
+.ivp-footer__top{position:absolute;right:0;top:-20px;font-size:16px!important}
+@media(max-width:760px){.ivp-footer__bottom{flex-wrap:wrap;gap:12px}.ivp-footer__bottom nav{margin-right:0}.ivp-footer__top{top:-35px}}

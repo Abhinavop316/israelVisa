@@ -1,90 +1,36 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/CheckVisaAuthenticity.css";
 
-// Helper to generate realistic colorful captcha characters matching the screenshot
-const generateRandomCaptcha = () => {
-  const chars = "abcdefghjkmnpqrstuvwxyz23456789";
-  const colors = ["#2d7a4f", "#1e293b", "#047857", "#0f172a", "#15803d", "#334155"];
-  
-  const result = [];
-  let plain = "";
-
-  for (let i = 0; i < 6; i++) {
-    const char = chars.charAt(Math.floor(Math.random() * chars.length));
-    plain += char;
-    result.push({
-      char,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      rotate: Math.floor(Math.random() * 20) - 10,
-      isSuperscript: i === 4 && Math.random() > 0.4,
-      weight: Math.random() > 0.5 ? "700" : "500",
-    });
-  }
-
-  return { plain, items: result };
-};
-
 function CheckVisaAuthenticity({ onCheck, isLoading = false, apiError = "" }) {
-  const [passportNumber, setPassportNumber] = useState("");
-  const [stickerNumber, setStickerNumber] = useState("");
-  const [userCaptcha, setUserCaptcha] = useState("");
-  const [captchaData, setCaptchaData] = useState(() => generateRandomCaptcha());
+  const [referenceNo, setReferenceNo] = useState("");
+  const [dob, setDob] = useState("");
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
     document.title = "Check eVISA Authenticity | Israel Visa India";
   }, []);
 
-  const regenerateCaptcha = () => {
-    setCaptchaData(generateRandomCaptcha());
-    setUserCaptcha("");
-  };
-
-  const handleReset = () => {
-    setPassportNumber("");
-    setStickerNumber("");
-    setUserCaptcha("");
-    setFormError("");
-    regenerateCaptcha();
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     setFormError("");
 
-    if (!passportNumber.trim()) {
-      setFormError("Please enter your Passport/Document Number.");
+    if (!referenceNo.trim()) {
+      setFormError("Please enter your Reference no.");
+      return;
+    }
+    if (!dob) {
+      setFormError("Please enter your date of birth.");
       return;
     }
 
-    if (!stickerNumber.trim()) {
-      setFormError("Please enter your Sticker Number.");
-      return;
-    }
-
-    if (!userCaptcha.trim()) {
-      setFormError("Please enter the verification Captcha code.");
-      return;
-    }
-
-    if (userCaptcha.trim().toLowerCase() !== captchaData.plain.toLowerCase()) {
-      setFormError("Invalid Captcha code entered. Please type the characters shown in the image.");
-      regenerateCaptcha();
-      return;
-    }
-
-    onCheck({
-      passportNumber: passportNumber.trim(),
-      stickerNumber: stickerNumber.trim(),
-    });
+    onCheck({ referenceNo: referenceNo.trim(), DOB: dob });
   };
 
   const activeError = formError || apiError;
 
   return (
     <div className="my-auth-page">
-      {/* 1. TOP BANNER: Exact image provided by user (no HTML text overlay) */}
       <div className="my-auth-banner">
         <img
           src="/check_visa_banner.jpg"
@@ -94,7 +40,6 @@ function CheckVisaAuthenticity({ onCheck, isLoading = false, apiError = "" }) {
       </div>
 
       <div className="my-auth-container">
-        {/* 2. BREADCRUMBS: 🏠 / Check eVISA Authenticity */}
         <nav className="my-auth-breadcrumb" aria-label="Breadcrumb">
           <Link to="/" className="my-auth-breadcrumb__link" title="Home">
             <svg viewBox="0 0 24 24" fill="currentColor" className="my-auth-home-icon">
@@ -105,10 +50,8 @@ function CheckVisaAuthenticity({ onCheck, isLoading = false, apiError = "" }) {
           <span className="my-auth-breadcrumb__current">Check eVISA Authenticity</span>
         </nav>
 
-        {/* 3. VERIFY YOUR eVISA FORM CARD */}
         <form onSubmit={handleSubmit} className="my-auth-form">
           <div className="my-auth-card">
-            {/* Header bar in solid dark navy */}
             <div className="my-auth-card__header">
               <h2 className="my-auth-card__title">Verify Your eVISA</h2>
             </div>
@@ -121,25 +64,18 @@ function CheckVisaAuthenticity({ onCheck, isLoading = false, apiError = "" }) {
                 </div>
               )}
 
-              {/* Row 1: Passport Number + Sticker Number */}
-              <div className="my-auth-row">
+              <div className="my-auth-row my-auth-row--lookup">
                 <div className="my-auth-field">
-                  <label htmlFor="passportNumber" className="my-auth-label">
-                    Passport/Document Number <span className="my-auth-req">*</span>
-                    <span
-                      className="my-auth-info-btn"
-                      title="Enter your passport or official travel document number"
-                    >
-                      ?
-                    </span>
+                  <label htmlFor="referenceNo" className="my-auth-label">
+                    Reference no. <span className="my-auth-req">*</span>
                   </label>
                   <input
-                    id="passportNumber"
+                    id="referenceNo"
                     type="text"
                     className="my-auth-input"
-                    value={passportNumber}
-                    onChange={(e) => {
-                      setPassportNumber(e.target.value);
+                    value={referenceNo}
+                    onChange={(event) => {
+                      setReferenceNo(event.target.value);
                       setFormError("");
                     }}
                     autoComplete="off"
@@ -148,81 +84,19 @@ function CheckVisaAuthenticity({ onCheck, isLoading = false, apiError = "" }) {
                 </div>
 
                 <div className="my-auth-field">
-                  <label htmlFor="stickerNumber" className="my-auth-label">
-                    Sticker Number <span className="my-auth-req">*</span>
-                    <span
-                      className="my-auth-info-btn"
-                      title="Enter the Sticker Number printed on your eVISA note"
-                    >
-                      ?
-                    </span>
+                  <label htmlFor="dateOfBirth" className="my-auth-label">
+                    DOB <span className="my-auth-req">*</span>
                   </label>
                   <input
-                    id="stickerNumber"
-                    type="text"
+                    id="dateOfBirth"
+                    type="date"
                     className="my-auth-input"
-                    value={stickerNumber}
-                    onChange={(e) => {
-                      setStickerNumber(e.target.value);
+                    value={dob}
+                    onChange={(event) => {
+                      setDob(event.target.value);
                       setFormError("");
                     }}
-                    autoComplete="off"
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: Captcha visual + Captcha input */}
-              <div className="my-auth-row my-auth-row--captcha">
-                <div className="my-auth-field my-auth-field--captcha-display">
-                  <div
-                    className="my-auth-captcha-box"
-                    onClick={regenerateCaptcha}
-                    title="Click to generate a new Captcha"
-                  >
-                    {captchaData.items.map((item, idx) => (
-                      <span
-                        key={idx}
-                        className="my-auth-captcha-char"
-                        style={{
-                          color: item.color,
-                          transform: `rotate(${item.rotate}deg)`,
-                          fontSize: item.isSuperscript ? "1.05rem" : "1.4rem",
-                          fontWeight: item.weight,
-                        }}
-                      >
-                        {item.char}
-                      </span>
-                    ))}
-                    <button
-                      type="button"
-                      className="my-auth-captcha-refresh-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        regenerateCaptcha();
-                      }}
-                      title="Refresh Captcha"
-                      aria-label="Refresh Captcha"
-                    >
-                      ↻
-                    </button>
-                  </div>
-                </div>
-
-                <div className="my-auth-field">
-                  <label htmlFor="captchaInput" className="my-auth-label">
-                    Captcha <span className="my-auth-req">*</span>
-                  </label>
-                  <input
-                    id="captchaInput"
-                    type="text"
-                    className="my-auth-input my-auth-input--captcha"
-                    value={userCaptcha}
-                    onChange={(e) => {
-                      setUserCaptcha(e.target.value);
-                      setFormError("");
-                    }}
-                    autoComplete="off"
+                    autoComplete="bday"
                     required
                   />
                 </div>
@@ -230,27 +104,18 @@ function CheckVisaAuthenticity({ onCheck, isLoading = false, apiError = "" }) {
             </div>
           </div>
 
-          {/* Centered Action Buttons: Reset & Check */}
           <div className="my-auth-actions">
-            <button
-              type="button"
-              className="my-auth-btn my-auth-btn--reset"
-              onClick={handleReset}
-            >
-              Reset
-            </button>
             <button
               type="submit"
               className="my-auth-btn my-auth-btn--check"
               disabled={isLoading}
             >
-              {isLoading ? "Checking..." : "Check"}
+              {isLoading ? "Submitting..." : "Submit"}
             </button>
           </div>
         </form>
       </div>
 
-      {/* 4. FLOATING SUPPORT AGENT BUTTON */}
       <button
         type="button"
         className="my-auth-floating-agent"

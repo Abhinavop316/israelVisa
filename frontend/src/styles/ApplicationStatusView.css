@@ -1,375 +1,175 @@
-/* MALAYSIA eVISA - VERIFIED STATUS VIEW (1:1 REPLICATION OF USER IMAGE 2) */
-
-.my-verified-page {
-  width: 100%;
-  min-height: calc(100vh - 120px);
-  background: #f8fafc;
-  padding: 2.25rem 1rem 4.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+.application-result-page {
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  background: #ffffff;
   box-sizing: border-box;
-  position: relative;
-  z-index: 10;
-  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.my-verified-container {
-  width: min(760px, 100%);
+.application-result-card {
+  width: min(1000px, 100%);
   margin: 0 auto;
+  padding: 1.25rem 1.4rem 1.35rem;
+  border: 2px solid #4786a1;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 45, 62, 0.08);
+  box-sizing: border-box;
 }
 
-/* 1. TOP HEADER BAR (SOLID NAVY WITH JATA NEGARA & DIVIDER) */
-.my-verified-header-bar {
-  background: #012856;
-  border-radius: 6px 6px 0 0;
-  padding: 1.1rem 1.6rem;
+.application-result-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-}
-
-.my-verified-header-left {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-}
-
-.my-verified-crest {
-  width: 50px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.my-verified-dept-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.my-verified-dept-name {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-}
-
-.my-verified-portal-tag {
-  font-size: 0.77rem;
-  color: #93c5fd;
-  font-weight: 500;
-  margin-top: 3px;
-  letter-spacing: 0.01em;
-}
-
-.my-verified-divider {
-  width: 1.5px;
-  height: 38px;
-  background: rgba(255, 255, 255, 0.35);
-  margin: 0 1.25rem;
-}
-
-.my-verified-header-right {
-  flex-shrink: 0;
-}
-
-.my-verified-header-title {
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.01em;
-  margin: 0;
-  font-family: inherit;
-}
-
-/* 2. MAIN CARD BODY */
-.my-verified-card {
-  background: #ffffff;
-  border: 1px solid #dce4ec;
-  border-top: none;
-  border-radius: 0 0 6px 6px;
-  padding: 1.75rem 2rem 2.25rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-}
-
-/* 3. GREEN SUCCESS CALLOUT ALERT */
-.my-verified-success-banner {
-  background: #eaf7ec;
-  border: 1px solid #c3e6cb;
-  border-radius: 6px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.6rem;
-  display: flex;
-  align-items: center;
   gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #d8e2e7;
 }
 
-.my-verified-check-circle {
-  width: 38px;
-  height: 38px;
-  background: #188639;
-  border-radius: 50%;
-  color: #ffffff;
+.application-result-heading h1 {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 2px 4px rgba(24, 134, 57, 0.25);
-}
-
-.my-verified-success-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.my-verified-success-title {
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: #145a27;
-  margin: 0 0 3px 0;
-  letter-spacing: -0.01em;
-}
-
-.my-verified-success-desc {
-  font-size: 0.9rem;
-  color: #1b6a32;
+  gap: 0.5rem;
   margin: 0;
+  color: #244f68;
+  font-size: 1.18rem;
   line-height: 1.4;
-  font-weight: 500;
 }
 
-/* 4. VERIFICATION PARTICULARS TABLE (EXACT MATCH WITH IMAGE 2) */
-.my-verified-table-wrap {
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  overflow: hidden;
-  margin-bottom: 1.75rem;
+.application-result-record-icon {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #687a82;
+  border-radius: 2px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
 }
 
-.my-verified-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
+.application-result-reference {
+  color: #194e70;
+  background: #e8f2f7;
+  padding: 0.1rem 0.35rem;
+  overflow-wrap: anywhere;
 }
 
-.my-verified-table tbody tr {
-  border-bottom: 1px solid #eef2f6;
-}
-
-.my-verified-table tbody tr:last-child {
-  border-bottom: none;
-}
-
-.my-verified-table th {
-  width: 38%;
-  background-color: #f7fafc;
-  color: #012856; /* Navy blue labels matching image */
+.application-result-status {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  padding: 0.82rem 1.25rem;
-  text-align: left;
-  border-right: 1px solid #edf2f7;
-  letter-spacing: 0.01em;
 }
 
-.my-verified-table td {
-  background-color: #ffffff;
-  color: #0f172a;
-  font-weight: 600;
-  padding: 0.82rem 1.25rem;
+.application-result-status--approved {
+  color: #23683d;
+  background: #dff1e4;
 }
 
-/* Green Status Pill Badge */
-.my-verified-status-pill {
-  display: inline-block;
-  background-color: #108638;
-  color: #ffffff;
-  padding: 0.32rem 1.5rem;
-  border-radius: 9999px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  line-height: 1.2;
+.application-result-status--pending {
+  color: #805815;
+  background: #fff2ce;
 }
 
-/* 5. ACTION BUTTONS (PRINT RESULT & BACK TO VERIFICATION) */
-.my-verified-actions {
+.application-result-status--rejected {
+  color: #8b2d2d;
+  background: #fde1e1;
+}
+
+.application-result-details {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.15rem;
-  margin-top: 1.5rem;
+  gap: 0.7rem 1.5rem;
+  margin: 1rem 0 1.15rem;
 }
 
-.my-verified-btn {
-  padding: 0.82rem 1.25rem;
+.application-result-detail {
+  display: flex;
+  gap: 0.3rem;
+  min-width: 0;
+  color: #263238;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.application-result-detail dt {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+.application-result-detail dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application-result-remarks {
+  border-top: 1px solid #d8e2e7;
+  padding-top: 0.9rem;
+}
+
+.application-result-remarks h2 {
+  margin: 0 0 0.55rem;
+  color: #263238;
+  font-size: 1rem;
+}
+
+.application-result-remarks p {
+  margin: 0;
+  padding: 0.8rem;
   border-radius: 4px;
+  background: #f7f8f6;
+  color: #30383c;
   font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.application-result-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.application-result-actions button {
+  border: 1px solid #28627d;
+  border-radius: 4px;
+  padding: 0.58rem 1rem;
+  background: #28627d;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  font-family: inherit;
-  transition: all 0.15s ease;
-  line-height: 1.2;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.my-verified-btn--print {
-  background: #ffffff;
-  border: 1.75px solid #012856;
-  color: #012856;
+.application-result-actions button:hover {
+  background: #1f4e65;
 }
 
-.my-verified-btn--print:hover:not(:disabled) {
-  background: #f1f5fa;
-  border-color: #001d42;
-}
-
-.my-verified-btn--back {
-  background: #012856;
-  border: 1.75px solid #012856;
-  color: #ffffff;
-}
-
-.my-verified-btn--back:hover {
-  background: #001d42;
-  border-color: #001d42;
-}
-
-.my-verified-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-/* Spinner */
-.my-btn-spinner {
-  animation: my-spin 1s linear infinite;
-}
-
-@keyframes my-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* 6. COPYRIGHT FOOTER */
-.my-verified-copyright {
-  text-align: center;
-  font-size: 0.825rem;
-  color: #64748b;
-  margin-top: 2.25rem;
-  font-weight: 400;
-}
-
-/* Off-screen container for high-fidelity PDF capture - completely out of viewport */
-.my-pdf-hidden-render,
-#official-pdf-render-chamber {
-  position: fixed !important;
-  top: 0 !important;
-  left: -9999px !important;
-  width: 794px !important;
-  height: 1123px !important;
-  overflow: hidden !important;
-  z-index: -99999 !important;
-  pointer-events: none !important;
-  opacity: 0.01 !important;
-}
-
-@media print {
-  .my-pdf-hidden-render,
-  #official-pdf-render-chamber {
-    display: none !important;
-  }
-}
-
-/* Responsive */
-@media (max-width: 640px) {
-  .my-verified-page {
-    padding: 1rem 0.5rem 2.5rem;
+@media (max-width: 620px) {
+  .application-result-page {
+    padding: 1rem 0.65rem 2.5rem;
   }
 
-  .my-verified-header-bar {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.75rem;
-    padding: 1rem 0.75rem;
+  .application-result-card {
+    padding: 1rem;
   }
 
-  .my-verified-header-left {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.5rem;
+  .application-result-heading {
+    align-items: flex-start;
   }
 
-  .my-verified-crest {
-    width: 44px;
-    height: 36px;
+  .application-result-heading h1 {
+    font-size: 1rem;
+    flex-wrap: wrap;
   }
 
-  .my-verified-divider {
-    display: none;
-  }
-
-  .my-verified-header-title {
-    font-size: 1.2rem;
-  }
-
-  .my-verified-card {
-    padding: 1.15rem 0.85rem 1.75rem;
-  }
-
-  .my-verified-success-banner {
-    padding: 0.85rem;
-    gap: 0.75rem;
-  }
-
-  .my-verified-check-circle {
-    width: 32px;
-    height: 32px;
-  }
-
-  .my-verified-success-title {
-    font-size: 1.05rem;
-  }
-
-  .my-verified-success-desc {
-    font-size: 0.82rem;
-  }
-
-  .my-verified-actions {
+  .application-result-details {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.55rem;
   }
 
-  .my-verified-btn {
-    min-height: 46px;
-    font-size: 0.92rem;
-    width: 100%;
-  }
-
-  .my-verified-table th {
-    width: 42%;
-    padding: 0.65rem 0.65rem;
-    font-size: 0.82rem;
-    word-break: break-word;
-  }
-
-  .my-verified-table td {
-    padding: 0.65rem 0.65rem;
-    font-size: 0.82rem;
-    word-break: break-word;
-  }
-
-  .my-verified-status-pill {
-    padding: 0.25rem 1rem;
-    font-size: 0.75rem;
+  .application-result-detail {
+    font-size: 0.9rem;
   }
 }

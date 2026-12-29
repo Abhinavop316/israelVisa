@@ -18,16 +18,12 @@ function ClientApplicationStatus({ onOpenFaq, onVerificationViewChange }) {
     };
   }, [onVerificationViewChange]);
 
-  const handleAuthenticityCheck = async ({ passportNumber, stickerNumber }) => {
+  const handleAuthenticityCheck = async ({ referenceNo, DOB }) => {
     setIsLoading(true);
     setApiError("");
 
     try {
-      const payload = {
-        PassportNumber: passportNumber,
-        StickerNumber: stickerNumber,
-        identNum: passportNumber,
-      };
+      const payload = { referenceNo, DOB };
 
       const result = await getAClients(payload);
       setClientData(result);
@@ -38,7 +34,7 @@ function ClientApplicationStatus({ onOpenFaq, onVerificationViewChange }) {
     } catch (err) {
       setApiError(
         err.message ||
-          `No matching eVISA record found for Passport Number: ${passportNumber}. Please ensure your Passport/Document Number and Sticker Number are entered correctly.`
+          "No matching application record found. Check the reference number and date of birth, then try again."
       );
       setIsLoading(false);
     }

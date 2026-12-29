@@ -298,6 +298,32 @@ svg {
     flex-direction: column;
   }
 
+  /* Keep bilingual record fields grouped by language on narrow screens. */
+  .state-tracker__record-details .state-tracker__record-row--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row;
+  }
+
+  .state-tracker__record-row--four > div:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .state-tracker__record-row--four > div:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .state-tracker__record-row--four > div:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .state-tracker__record-row--four > div:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .my-ident,
   .my-sec,
   .my-admin-container,

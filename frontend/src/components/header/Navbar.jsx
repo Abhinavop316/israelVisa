@@ -193,7 +193,7 @@ function Navbar({
             to="/evisa-authenticity"
             onClick={closeMenu}
           >
-            Verify Work Visa
+            Verify Work Permit
           </Link>
           <a href="#additional-services">Additional Services</a>
           <a href="#feedback">Feedback/Complaints</a>

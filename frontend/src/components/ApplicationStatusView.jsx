@@ -30,7 +30,7 @@ function ApplicationStatusView({ clientData, onNewSearch }) {
     ["Email Address", clientData.Email || "—"],
     ["Category", clientData.Category || "—"],
     ["Date of Birth", formatDate(clientData.DOB)],
-    ["Place of Birth", clientData.POB || "—"],
+    // ["Place of Birth", clientData.POB || "—"],
   ];
 
   return (
